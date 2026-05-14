@@ -1,0 +1,6 @@
+numpy>=1.24
+opencv-python-headless>=4.6
+scipy>=1.10
+rplidar>=0.9
+bluerobotics-ping>=0.1
+pyserial>=3.5

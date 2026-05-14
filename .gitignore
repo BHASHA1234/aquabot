@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.log
+recordings/
+logs/
+runtime_logs/
+*.mp4
+*.csv
+.env
+.venv/

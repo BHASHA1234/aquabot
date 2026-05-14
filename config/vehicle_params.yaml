@@ -1,0 +1,53 @@
+# Pixhawk 4 / ArduRover 4.5.7 parameter reference
+# These are the parameters that must be set for AQUABOT operation.
+# Set via BlueOS UI → Vehicle Setup → Parameters, or via QGroundControl.
+
+# --- Vehicle frame ---
+FRAME_CLASS: 2           # Boat
+
+# --- Servo functions (skid-steer) ---
+SERVO1_FUNCTION: 73      # ThrottleLeft
+SERVO3_FUNCTION: 74      # ThrottleRight
+SERVO1_MIN: 1100
+SERVO1_MAX: 1900
+SERVO1_TRIM: 1500
+SERVO1_REVERSED: 0
+SERVO3_MIN: 1100
+SERVO3_MAX: 1900
+SERVO3_TRIM: 1500
+SERVO3_REVERSED: 0
+
+# --- Steering ---
+PILOT_STEER_TYPE: 1      # Two-paddle / skid-steer input
+
+# --- Speed controller ---
+# CRITICAL: ATC_SPEED_FF must be > 0 for throttle to reach motors.
+# With FF=0, only the PI loop drives throttle, which requires GPS
+# speed feedback. Without GPS (indoors), motors get no forward command.
+ATC_SPEED_FF: 1.0        # Feed-forward gain (DEFAULT 0 — MUST CHANGE)
+ATC_SPEED_P: 0.2
+ATC_SPEED_I: 0.2
+
+# --- Steering rate controller ---
+ATC_STR_RAT_FF: 0.2
+ATC_STR_RAT_P: 0.2
+ATC_STR_RAT_I: 0.2
+ATC_STR_RAT_D: 0
+
+# --- Motor limits ---
+MOT_THR_MIN: 0
+MOT_THR_MAX: 100
+TURN_RADIUS: 0.5
+
+# --- Safety ---
+BRD_SAFETY_DEFLT: 0      # No safety switch required
+ARMING_CHECK: 1           # Keep pre-arm checks on
+FS_THR_ENABLE: 0          # No RC failsafe (no RC transmitter)
+FS_GCS_ENABLE: 0          # No GCS failsafe (laptop link may drop)
+COMPASS_USE2: 0
+COMPASS_USE3: 0
+
+# --- Navigation (for autonomous missions) ---
+WP_SPEED: 0.3             # Waypoint speed (m/s)
+CRUISE_SPEED: 0.5
+CRUISE_THROTTLE: 50       # 50% baseline throttle

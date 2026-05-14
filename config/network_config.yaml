@@ -1,0 +1,22 @@
+# Network configuration for AQUABOT remote operation.
+
+ethernet:
+  interface: eth0
+  ip: 192.168.2.2/24
+  purpose: "Direct laptop connection during development"
+
+cellular:
+  modem: SIM7600X
+  carrier: Airtel
+  at_port: /dev/ttyUSB3
+  apn: airtelgprs.com
+
+zerotier:
+  network_id: "76fc96e4983491c9"
+  pi_ip: "10.196.250.168"
+  note: "Installed as BlueOS extension (williangalvani/zerotier)"
+
+ports:
+  fusion_dashboard: 8765
+  nav_dashboard: 8770
+  mavlink2rest: 80  # proxied by BlueOS at localhost

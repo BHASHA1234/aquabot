@@ -1,0 +1,47 @@
+# Fusion pipeline configuration
+# These values are tunable without code changes.
+
+camera:
+  device_index: 0
+  width: 640
+  height: 480
+  hfov_deg: 53.5
+  jpeg_quality: 70
+  fps_target: 10
+
+lidar:
+  max_range_m: 8.0
+  cluster_gap_deg: 4.0
+  cluster_min_pts: 3
+  gate_min_pts: 1
+
+sonar:
+  sample_hz: 5
+  min_confidence: 30
+  depth_alert_m: 0.5
+  depth_drop_alert_m: 1.0
+
+gps:
+  poll_hz: 2
+
+obstacle_detection:
+  min_contour_area_px: 1500
+  min_box_fill_ratio: 0.18
+  halt_distance_m: 1.5
+
+tracker:
+  iou_threshold: 0.3
+  persist_frames: 3
+  max_missed_frames: 3
+
+confidence:
+  threshold: 0.40
+  weights:
+    lidar: 0.35
+    persistence: 0.30
+    size: 0.15
+    horizon: 0.20
+
+water_learner:
+  learn_frames: 30
+  hsv_tolerance: [15, 60, 60]
